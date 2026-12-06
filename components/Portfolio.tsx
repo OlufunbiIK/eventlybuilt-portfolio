@@ -39,14 +39,9 @@ type Project = {
   img: string;
   was: string;
   did: string;
-  tags: string[];
-  s1: string;
-  s2: string;
-  glow: string;
-  type: "chat" | "card" | "form";
-  chatName?: string;
-  chatSub?: string;
-  msgs: Msg[];
+  tags: string[]; s1: string; s2: string; glow: string; type: "chat" | "card" | "form" | "doc";
+  chatName?: string; chatSub?: string; msgs: Msg[];
+  doc?: { title: string; sub: string; lines: string[]; stamp: string };
 };
 
 const PROJECTS: Project[] = [
@@ -122,6 +117,20 @@ const PROJECTS: Project[] = [
       msg("", "Aunty I sent 85k yesterday, pls check", "09:20", true),
     ],
   },
+  { name: "Thank You, Tolu", kind: "Thank-you & airtime gift page", domain: "thank-you-dayo-ayo.vercel.app", url: "https://thank-you-dayo-ayo.vercel.app/", img: "/shots/thankyou.jpg",
+    was: "A “thank you for coming” broadcast nobody read", did: "Every guest gets their own link: a gift box to unwrap, a note from the couple with their name on it, airtime sent straight to their line, and photos from the weekend. The couple watch gifts go out on a host screen and play back guests’ voice wishes.",
+    tags: ["Personal links", "Airtime gifts", "Host screen", "Supabase"], s1: "Airtime · sent", s2: "Tap to unwrap", glow: "rgba(229,170,160,.5)",
+    type: "chat", chatName: "Broadcast list", chatSub: "214 recipients",
+    msgs: [msg("", "Thank you all for coming to our wedding. God bless you 🙏", "10:00", true),
+           msg("Kemi", "Amen", "11:42", false, "#2f7a8a"),
+           msg("Uncle Femi", "Pls who is this?", "13:15", false, "#9a6a1e"),
+           msg("Aunty Bisi", "Thank you for coming too", "16:20", false, "#b0457a")] },
+  { name: "Adaeze & Kunle", kind: "Wedding programme · Lagos", domain: "ak-mu-blond.vercel.app", url: "https://ak-mu-blond.vercel.app/", img: "/shots/programme.jpg",
+    was: "A printed booklet left on the chairs, read by nobody", did: "The order of the day on every phone: a live card that shows what’s happening now and what’s next, hymns and readings to sing along to, a hall map that walks each guest to their table, the people to know, the menu and the gift link.",
+    tags: ["Live “happening now”", "Find your seat", "Sing-along", "Hall map"], s1: "Now · Exchange of vows", s2: "Table Rose", glow: "rgba(47,122,102,.4)",
+    type: "doc", msgs: [],
+    doc: { title: "ORDER OF SERVICE", sub: "Holy Matrimony of Adaeze & Kunle", stamp: "SEE OVERLEAF",
+      lines: ["Processional ...................... Choir", "Opening prayer .......... Rev. Fr. M. Eze", "Hymn: (see page 6) ........ Congregation", "First reading ....... (to be announced)", "Exchange of vows .............. Couple", "Reception: Atrium, VI. Seating plan at the door. Table names on the board by the entrance, ask an usher."] } },
   {
     name: "Tolu & James",
     kind: "Wedding website · Lagos",
@@ -181,6 +190,12 @@ const PROJECTS: Project[] = [
     type: "form",
     msgs: [],
   },
+  { name: "Dayly", kind: "Daily report tool · field trainers", domain: "dayly-report.vercel.app", url: "https://dayly-bice-one.vercel.app/", img: "/shots/dayly.jpg",
+    was: "A report typed from scratch every evening after work", did: "Trainers tap what they did today, fill a short card or just say it out loud, and Dayly writes the report in their manager’s format. One tap sends it on WhatsApp, and it saves on the phone so nothing gets lost.",
+    tags: ["Tap, don’t type", "Voice input", "Send on WhatsApp", "Saves on the phone"], s1: "Report ready", s2: "Send on WhatsApp", glow: "rgba(120,80,180,.4)",
+    type: "doc", msgs: [],
+    doc: { title: "DAILY ACTIVITY REPORT", sub: "Name: ________  Region: ________  Date: ________", stamp: "SUBMITTED LATE",
+      lines: ["1. Training conducted: ______________________", "2. Channel (indoor/outdoor): ______________", "3. Number of SAs trained: ________", "4. Topics covered: _______________________", "5. Observations: _________________________", "6. Recommendation: _______________________"] } },
   {
     name: "The Big Picnic",
     kind: "Potluck coordinator · Jabi Lake Park",
@@ -272,8 +287,7 @@ const SERVICES = [
       "Digital IVs with RSVP",
       "Aso-ebi order pages",
       "Cash gift & spray pages",
-      "Wish walls & surprise sites",
-      "Programmes & order of service",
+  "Wish walls & surprise sites", "Programmes & order of service", "Thank-you & airtime gift pages"
     ],
   },
   {
@@ -312,15 +326,12 @@ const SERVICES = [
       "Award nomination & voting",
       "Staff onboarding forms",
       "Donation & volunteer pages",
-      "Long forms people actually finish",
+"Long forms people actually finish", "Daily report tools for field teams"
     ],
   },
 ];
 
-const LABELS = [
-  "Wedding websites",
-  "Aso-ebi order pages",
-  "Digital IVs",
+const LABELS = ["Wedding websites", "Aso-ebi order pages", "Digital IVs", "Wedding programmes", "Thank-you gift pages", "Daily report tools",
   "Feedback forms",
   "QR menus",
   "Birthday sites",
@@ -541,9 +552,7 @@ export default function Portfolio() {
     numSide: i % 2 ? "right" : "left",
     enter: i % 2 ? "rv-r" : "rv-l",
     tilt: TILTS[i % TILTS.length],
-    isChat: p.type === "chat",
-    isCard: p.type === "card",
-    isForm: p.type === "form",
+    isChat: p.type === "chat", isCard: p.type === "card", isForm: p.type === "form", isDoc: p.type === "doc",
     chatName: p.chatName || "",
     chatSub: p.chatSub || "",
     swClass: before[i] ? "on" : "",
@@ -1020,7 +1029,7 @@ export default function Portfolio() {
                   transform: "rotate(-1.5deg)",
                 }}
               >
-                8 live sites
+                  {PROJECTS.length} projects built
               </span>
               <span
                 style={{
@@ -1919,6 +1928,22 @@ export default function Portfolio() {
                             </div>
                           </>
                         ) : null}
+                                                  {p.isDoc && p.doc ? (
+                            <>
+                              <div style={{ position: "absolute", inset: "0", background: "radial-gradient(ellipse at 50% 30%, #d9d4cc, #a9a39a)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                                <div style={{ position: "relative", width: "46cqw", aspectRatio: "5 / 6", background: "#fdfcf8", transform: "rotate(3deg)", boxShadow: "0 2cqw 3cqw rgba(0,0,0,.3)", padding: "3cqw 3.2cqw", display: "flex", flexDirection: "column", gap: "1.1cqw", fontFamily: "'Times New Roman', Times, serif", color: "#2b2b2b" }}>
+                                  <span style={{ fontSize: "2.3cqw", fontWeight: "700", textAlign: "center", letterSpacing: ".2cqw" }}>{p.doc.title}</span>
+                                  <span style={{ fontSize: "1.4cqw", textAlign: "center", color: "#555", borderBottom: ".15cqw solid #999", paddingBottom: "1cqw" }}>{p.doc.sub}</span>
+                                  {p.doc.lines.map((l, $index) => (
+                                    <Fragment key={$index}>
+                                      <span style={{ fontSize: "1.3cqw", lineHeight: "1.35", color: "#3a3a3a", fontFamily: "'Courier New', Courier, monospace", whiteSpace: "pre-wrap" }}>{l}</span>
+                                    </Fragment>
+                                  ))}
+                                  <span style={{ position: "absolute", right: "3cqw", bottom: "3cqw", fontSize: "1.5cqw", fontWeight: "700", color: "#a0412d", transform: "rotate(-8deg)", border: ".25cqw solid #a0412d", padding: ".4cqw 1cqw", fontFamily: "Arial, sans-serif" }}>{p.doc.stamp}</span>
+                                </div>
+                              </div>
+                            </>
+                          ) : null}
                         {p.isForm ? (
                           <>
                             <div
